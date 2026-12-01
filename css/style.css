@@ -1,3 +1,36 @@
+/* Self-hosted fonts (SIL Open Font License): Barlow Condensed, Source Sans 3 – latin subset */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/barlow-condensed-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/barlow-condensed-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/barlow-condensed-800.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root{--ink:#111;--dark:#151515;--paper:#f6f1e6;--cream:#ebe4d2;--red:#d0142b;--yellow:#ffc61a;--muted:#6a6558;--head:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Source Sans 3","Segoe UI",sans-serif;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.6 var(--body)}img{max-width:100%;display:block}a{color:inherit}button,input,textarea,select{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
 .skip{position:absolute;left:-999px;top:auto}.skip:focus{left:16px;top:16px;background:var(--yellow);color:#111;padding:8px 14px;z-index:100}
@@ -611,3 +644,20 @@ header nav a::after{bottom:calc(var(--nav-h) * -.1)}
 /* 4th homepage hero slide: scout looking over the valley */
 .hero-photo .hero-image:nth-child(4){object-position:42% 58%}
 @media(max-width:800px){.hero-photo .hero-image:nth-child(4){object-position:45% 55%}}
+
+/* checklist fixes */
+[hidden]{display:none!important}
+.status.error{background:#f8e1e3;outline:2px solid var(--red)}
+.status a{color:inherit;text-decoration:underline}
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.check a{text-decoration:underline}
+.map-note{margin:.7rem 0 0;font-size:.9rem;color:var(--muted)}
+.map-note a{color:inherit;text-decoration:underline}
+.isc-video .video-load{margin:1rem}
+.isc-video .map-note{margin:0 1rem 1rem;color:#cfcabb;font:400 .9rem/1.45 var(--body);text-transform:none;letter-spacing:0}
+.age-hint{font-size:.95rem;opacity:.85}
+.age-hint a{text-decoration:underline}
+.agenda-note{margin:0 0 1.2rem;max-width:75ch;color:var(--muted)}
+.event-badge{display:inline-block;margin:0 0 0 .5rem;padding:.05rem .5rem;border:1.5px dashed #b3a98f;color:#6a6558;background:#00000005;font:600 .78rem/1.5 var(--body);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+.agenda-note .event-badge{margin:0 .15rem}
+.event-provisional .event-day{opacity:.7}

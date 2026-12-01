@@ -33,18 +33,29 @@ lightbox.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;},
 lightbox.addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-startX;if(Math.abs(d)>45)show(d<0?cur+1:cur-1);},{passive:true});
 }
 const form=document.querySelector('[data-contact-form]');
-if(form){const out=form.querySelector('[aria-live]');form.addEventListener('submit',async e=>{
+if(form){
+const out=form.querySelector('.status'),btn=form.querySelector('button[type=submit]'),label=btn.textContent;
+const say=(cls,text,withMail)=>{out.classList.remove('success','error');if(cls)out.classList.add(cls);out.textContent=text;
+if(withMail){const a=document.createElement('a');a.href='mailto:Pfadi.Sieders@hotmail.com';a.textContent='Pfadi.Sieders@hotmail.com';out.append(' ',a,'.');}};
+form.addEventListener('submit',async e=>{
 e.preventDefault();
-if(!form.checkValidity()){form.reportValidity();out.textContent='Bitte fülle alle Pflichtfelder korrekt aus.';return;}
-if(/\[\[/.test(form.getAttribute('action')||'')){out.textContent='Das Formular ist noch nicht aktiv. Bitte schreib uns per E-Mail.';return;}
-const btn=form.querySelector('button[type=submit]');btn.disabled=true;out.classList.remove('success');out.textContent='Wird gesendet …';
-try{const r=await fetch(form.getAttribute('action'),{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();out.classList.add('success');out.textContent='Danke! Wir haben deine Nachricht erhalten und melden uns bald.';}
-catch{out.textContent='Senden hat nicht geklappt. Bitte versuche es später erneut oder schreib uns per E-Mail.';}
-btn.disabled=false;});}
+if(!form.checkValidity()){form.reportValidity();say('error','Bitte fülle alle Pflichtfelder korrekt aus.');return;}
+btn.disabled=true;btn.textContent='Wird gesendet …';say('','Deine Nachricht wird gesendet …');
+try{
+const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+let data=null;try{data=await r.json();}catch(_){}
+if(!r.ok||(data&&data.errors))throw new Error('send failed');
+form.reset();say('success','Danke! Deine Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich.');
+}catch(err){
+say('error','Die Nachricht konnte leider nicht gesendet werden. Bitte prüfe deine Angaben und versuche es später nochmals – oder schreib uns direkt an',true);
+}finally{btn.disabled=false;btn.textContent=label;}
+});}
 const eventsEl=document.querySelector('#events');
 const TZ='Europe/Zurich',HOUR=3600000,DAY=24*HOUR;
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const placeOf=e=>/\[\[/.test(e.place||'')?'Ort folgt':(e.place||'');
+const placeOf=e=>{const p=String(e.place||'').trim();return !p||/\[\[|\]\]/.test(p)?'Ort folgt':p;};
+const isProvisional=e=>String(e.status||'').toLowerCase()==='provisorisch';
+const PROV_BADGE='<span class="event-badge">provisorisch</span>';
 const validDate=e=>!Number.isNaN(new Date(e.date).getTime());
 const timeRange=e=>{const m=String(e.description||'').match(/Zeit:\s*(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);return m?{label:`${m[1].padStart(2,'0')}:${m[2]}–${m[3].padStart(2,'0')}:${m[4]}`,minutes:(+m[3]*60+ +m[4])-(+m[1]*60+ +m[2])}:null;};
 const eventStart=e=>new Date(e.date);
@@ -54,13 +65,14 @@ const icsDay=(iso)=>iso.replace(/-/g,'');
 const dayAfter=iso=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);};
 const startDay=e=>new Intl.DateTimeFormat('sv-SE',{timeZone:TZ}).format(eventStart(e));
 const icsText=v=>String(v??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
-const description=e=>`${e.stage}\n\n${String(e.description||'').trim()}`.trim();
+const description=e=>`${isProvisional(e)?'Provisorisch – Angaben können sich noch ändern.\n\n':''}${e.stage}\n\n${String(e.description||'').trim()}`.trim();
 function calendarWhen(e){if(e.allDay){const last=e.end||startDay(e);return{gcal:`${icsDay(startDay(e))}/${icsDay(dayAfter(last))}`,ics:[`DTSTART;VALUE=DATE:${icsDay(startDay(e))}`,`DTEND;VALUE=DATE:${icsDay(dayAfter(last))}`]};}const s=eventStart(e),en=eventEnd(e);return{gcal:`${icsDate(s)}/${icsDate(en)}`,ics:[`DTSTART:${icsDate(s)}`,`DTEND:${icsDate(en)}`]};}
 function googleCalendarUrl(e){const params=new URLSearchParams({action:'TEMPLATE',text:e.title,dates:calendarWhen(e).gcal,location:placeOf(e),details:description(e)});return `https://calendar.google.com/calendar/render?${params}`;}
 function vevent(e,uid){return['BEGIN:VEVENT',`UID:${uid}@pfadi-siders`,`DTSTAMP:${icsDate(new Date())}`,...calendarWhen(e).ics,`SUMMARY:${icsText(e.title)}`,`LOCATION:${icsText(placeOf(e))}`,`DESCRIPTION:${icsText(description(e))}`,'END:VEVENT'].join('\r\n');}
 function calendarFile(events){const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pfadi Siders//DE','CALSCALE:GREGORIAN',...events.map((e,i)=>vevent(e,`${icsDate(eventStart(e))}-${i}`)),'END:VCALENDAR'].join('\r\n');return URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));}
 const icsUrl=e=>calendarFile([e]);
 const allEventsUrl=items=>calendarFile(items.filter(validDate));
+const loadEvents=()=>fetch('data/events.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(all=>{if(!Array.isArray(all))throw new Error('format');return all.filter(e=>e&&typeof e==='object'&&e.title&&validDate(e));});
 if(eventsEl){
 const fmt=(opts)=>new Intl.DateTimeFormat('de-CH',{timeZone:TZ,...opts});
 const weekday=fmt({weekday:'short'}),dayNum=fmt({day:'numeric'}),monthLong=fmt({month:'long',year:'numeric'}),hm=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -81,14 +93,14 @@ const tr=timeRange(e);
 const time=e.allDay?(e.end?`bis ${esc(new Intl.DateTimeFormat('de-CH',{timeZone:'UTC',day:'numeric',month:'long'}).format(new Date(e.end+'T00:00:00Z')))}`:'ganztägig'):(tr?`${tr.label} Uhr`:`${hm.format(eventStart(e))} Uhr`);
 const desc=String(e.description||'').replace(/\s*Zeit:\s*\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}\.?/,'').trim();
 const isNext=!nextDone;nextDone=true;
-html+=`<li class="event${isNext?' event-next':''}"><div class="event-date"><span class="event-wd">${esc(weekday.format(eventStart(e)).replace('.',''))}</span><span class="event-day">${esc(dayNum.format(eventStart(e)))}</span></div><div class="event-body">${isNext?'<p class="event-flag">Nächster Anlass</p>':''}<h3>${esc(e.title)}</h3><p class="event-meta"><span>${time}</span><span>${esc(placeOf(e))}</span><span class="event-stage">${esc(e.stage)}</span></p>${desc?`<p class="event-desc">${esc(desc)}</p>`:''}<p class="event-actions"><a href="${googleCalendarUrl(e)}" target="_blank" rel="noopener">In Google Kalender eintragen</a><a href="${icsUrl(e)}" download="pfadi-${esc(startDay(e))}-${i+1}.ics">Kalenderdatei herunterladen</a></p></div></li>`;
+html+=`<li class="event${isNext?' event-next':''}${isProvisional(e)?' event-provisional':''}"><div class="event-date"><span class="event-wd">${esc(weekday.format(eventStart(e)).replace('.',''))}</span><span class="event-day">${esc(dayNum.format(eventStart(e)))}</span></div><div class="event-body">${isNext?'<p class="event-flag">Nächster Anlass</p>':''}<h3>${esc(e.title)}${isProvisional(e)?PROV_BADGE:''}</h3><p class="event-meta"><span>${time}</span><span>${esc(placeOf(e))}</span><span class="event-stage">${esc(e.stage)}</span></p>${desc?`<p class="event-desc">${esc(desc)}</p>`:''}<p class="event-actions"><a href="${googleCalendarUrl(e)}" target="_blank" rel="noopener">In Google Kalender eintragen</a><a href="${icsUrl(e)}" download="pfadi-${esc(startDay(e))}-${i+1}.ics">Kalenderdatei herunterladen</a></p></div></li>`;
 });
 if(open)html+='</ol></section>';
 eventsEl.innerHTML=html;
 if(filtersEl){const cats=[...new Set(all.map(stageCat))].sort();const list=['alle',...cats];filtersEl.hidden=false;filtersEl.innerHTML='';list.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=k==='alle'?'Alle Termine':k;b.setAttribute('aria-pressed',String(k===filter));b.addEventListener('click',()=>{eventFilter=k;render(allEventsData,k);});filtersEl.appendChild(b);});}
-const btn=document.querySelector('[data-all-events]');if(btn)btn.href=allEventsUrl(all.filter(validDate));
+const btn=document.querySelector('[data-all-events]');if(btn)btn.href=allEventsUrl(all.filter(e=>validDate(e)&&eventEnd(e).getTime()>=Date.now()));const bar=document.querySelector('[data-agenda-bar]');if(bar)bar.hidden=false;
 };
-fetch('data/events.json').then(r=>r.json()).then(all=>{allEventsData=all;render(all,eventFilter);}).catch(()=>{const fallback=document.querySelector('#events-data');if(fallback){allEventsData=JSON.parse(fallback.textContent);render(allEventsData,eventFilter);}else{eventsEl.innerHTML='<p class="status">Der Kalender konnte nicht geladen werden. Bitte später erneut versuchen.</p>';}});
+loadEvents().then(all=>{allEventsData=all;render(all,eventFilter);}).catch(()=>{eventsEl.innerHTML='<p class="status error">Der Kalender konnte gerade nicht geladen werden. Bitte lade die Seite später nochmals. Fragen zu Terminen beantworten wir gerne über die <a href="kontakt.html">Kontaktseite</a>.</p>';});
 }
 
 // Page polish: active navigation, reading progress and quick return to top.
@@ -111,17 +123,13 @@ window.addEventListener('resize',()=>{if(window.innerWidth>800&&menu&&menuButton
 
 // Homepage: show the next event from the calendar data.
 const nextEl=document.querySelector('#next-event');
-if(nextEl)fetch('data/events.json').then(r=>r.json()).then(all=>{
+if(nextEl)loadEvents().then(all=>{
 const e=all.filter(x=>validDate(x)&&eventEnd(x).getTime()>=Date.now()).sort((a,b)=>eventStart(a)-eventStart(b))[0];if(!e)return;
 const d=new Intl.DateTimeFormat('de-CH',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(eventStart(e));
 const tr=timeRange(e),t=e.allDay?'':', '+(tr?tr.label:new Intl.DateTimeFormat('de-CH',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(eventStart(e)))+' Uhr';
-nextEl.innerHTML=`<strong>${esc(e.title)}</strong><br>${esc(d)}${t}, ${esc(placeOf(e))}`;}).catch(()=>{});
-// Add ?todo to any page URL to highlight unfilled [[PLACEHOLDERS]].
-if(/[?&]todo\b/.test(location.search)){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),hits=[];
-while(w.nextNode()){const n=w.currentNode;if(!n.parentElement.closest('script')&&/\[\[[^\]]+\]\]/.test(n.nodeValue))hits.push(n);}
-hits.forEach(n=>{const s=document.createElement('span');s.innerHTML=esc(n.nodeValue).replace(/\[\[[^\]]+\]\]/g,m=>`<mark class="todo">${m}</mark>`);n.replaceWith(s);});}
+nextEl.innerHTML=`<strong>${esc(e.title)}</strong>${isProvisional(e)?PROV_BADGE:''}<br>${esc(d)}${t}, ${esc(placeOf(e))}`;}).catch(()=>{});
 
-// ===== v5: compact header, burger icon, scroll reveal, todo highlights =====
+// ===== compact header, burger icon =====
 const siteHeader=document.querySelector('header');
 const onHeaderScroll=()=>{if(siteHeader)siteHeader.classList.toggle('scrolled',window.scrollY>8);};
 window.addEventListener('scroll',onHeaderScroll,{passive:true});onHeaderScroll();
@@ -136,10 +144,6 @@ if(menuButton){
   }).observe(menu,{attributes:true,attributeFilter:['class']});
 }
 
-// ?todo now also outlines styled "folgt" placeholders
-if(/[?&]todo\b/.test(location.search)){
-  document.querySelectorAll('[data-todo]').forEach(el=>{el.classList.add('todo');el.title=el.dataset.todo;});
-}
 
 /* Hero slideshow + small homepage polish */
 (()=>{
