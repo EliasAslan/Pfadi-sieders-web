@@ -1,40 +1,5 @@
 [
   {
-    "date": "2026-09-26T18:00:00+02:00",
-    "title": "Programm: Materialkunde",
-    "place": "Pfadilokal Barnabas & Co.",
-    "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
-  },
-  {
-    "date": "2026-10-03T08:00:00+02:00",
-    "title": "Papiersammlung",
-    "place": "La Poste, 3930 Visp",
-    "stage": "Pfadis · 2. Stufe",
-    "description": "Zeit: 08:00–15:00."
-  },
-  {
-    "date": "2026-10-31T18:00:00+01:00",
-    "title": "Programm: Küchenkunde",
-    "place": "Pfadilokal Barnabas & Co.",
-    "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
-  },
-  {
-    "date": "2026-11-21T08:00:00+01:00",
-    "title": "Papiersammlung",
-    "place": "La Poste, 3930 Visp",
-    "stage": "Pfadis · 2. Stufe",
-    "description": "Zeit: 08:00–15:00."
-  },
-  {
-    "date": "2026-11-28T18:00:00+01:00",
-    "title": "Programm: 1. Hilfe und Fackeln machen",
-    "place": "Pfadilokal Barnabas & Co.",
-    "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
-  },
-  {
     "date": "2027-01-09T08:00:00+01:00",
     "title": "Papiersammlung",
     "place": "La Poste, 3930 Visp",
@@ -58,16 +23,17 @@
   {
     "date": "2027-02-27T09:00:00+01:00",
     "title": "Fastensuppe",
-    "place": "[[ORT NOCH ZU DEFINIEREN]]",
+    "place": "",
     "stage": "Pfadi Siders",
-    "description": "Zeit: 09:00–13:00. Der Ort ist im Programm als noch zu definieren angegeben."
+    "description": "Zeit: 09:00–13:00.",
+    "status": "provisorisch"
   },
   {
     "date": "2027-02-27T18:00:00+01:00",
     "title": "Programm: Postenlauf",
-    "place": "Pfadilokal Barnabas & Co.",
+    "place": "Pfadilokal, Rue Saint-Georges, Siders",
     "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+    "description": "Pfadi-Programm, verantwortlich: Barnabas & Co. Zeit: 18:00–20:30."
   },
   {
     "date": "2027-04-24T08:00:00+02:00",
@@ -86,9 +52,9 @@
   {
     "date": "2027-04-24T18:00:00+02:00",
     "title": "Programm: Seilkunde und Bauten",
-    "place": "Pfadilokal Barnabas & Co.",
+    "place": "Pfadilokal, Rue Saint-Georges, Siders",
     "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+    "description": "Pfadi-Programm, verantwortlich: Barnabas & Co. Zeit: 18:00–20:30."
   },
   {
     "date": "2027-05-29T08:00:00+02:00",
@@ -100,9 +66,10 @@
   {
     "date": "2027-05-29T18:00:00+02:00",
     "title": "Programm",
-    "place": "Pfadilokal Barnabas & Co.",
+    "place": "Pfadilokal, Rue Saint-Georges, Siders",
     "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Das Thema ist im PDF nicht eindeutig lesbar. Zeit: 18:00–20:30."
+    "description": "Pfadi-Programm, Thema folgt. Zeit: 18:00–20:30.",
+    "status": "provisorisch"
   },
   {
     "date": "2027-06-26T08:00:00+02:00",
@@ -114,9 +81,9 @@
   {
     "date": "2027-06-26T18:00:00+02:00",
     "title": "Programm: Lagervorbereitung",
-    "place": "Pfadilokal Barnabas & Co.",
+    "place": "Pfadilokal, Rue Saint-Georges, Siders",
     "stage": "Pfadis · 2. Stufe",
-    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+    "description": "Pfadi-Programm, verantwortlich: Barnabas & Co. Zeit: 18:00–20:30."
   },
   {
     "date": "2027-07-26T00:00:00+02:00",
@@ -125,6 +92,7 @@
     "title": "Sommerlager",
     "place": "Bahnhof Siders",
     "stage": "Pfadis · 2. Stufe",
-    "description": "Sommerlager vom 26.07. bis 03.08.2027. Weitere Informationen folgen."
+    "description": "Weitere Informationen folgen.",
+    "status": "provisorisch"
   }
 ]
