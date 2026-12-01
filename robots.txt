@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pfadi-siders-updated.vercel.app/sitemap.xml

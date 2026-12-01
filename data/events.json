@@ -1,0 +1,130 @@
+[
+  {
+    "date": "2026-09-26T18:00:00+02:00",
+    "title": "Programm: Materialkunde",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2026-10-03T08:00:00+02:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2026-10-31T18:00:00+01:00",
+    "title": "Programm: Küchenkunde",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2026-11-21T08:00:00+01:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2026-11-28T18:00:00+01:00",
+    "title": "Programm: 1. Hilfe und Fackeln machen",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2027-01-09T08:00:00+01:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2027-01-09T19:00:00+01:00",
+    "title": "Neujahrsapéro",
+    "place": "Carrosserie 2000, Salgesch",
+    "stage": "Rover / ehemalige Leiter",
+    "description": "Ab 19:00 bis open end."
+  },
+  {
+    "date": "2027-02-27T08:00:00+01:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2027-02-27T09:00:00+01:00",
+    "title": "Fastensuppe",
+    "place": "[[ORT NOCH ZU DEFINIEREN]]",
+    "stage": "Pfadi Siders",
+    "description": "Zeit: 09:00–13:00. Der Ort ist im Programm als noch zu definieren angegeben."
+  },
+  {
+    "date": "2027-02-27T18:00:00+01:00",
+    "title": "Programm: Postenlauf",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2027-04-24T08:00:00+02:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2027-04-24T10:00:00+02:00",
+    "title": "Pfarreifest",
+    "place": "Pfarrgarten Siders",
+    "stage": "Pfadi Siders",
+    "description": "Zeit: 10:00–16:00."
+  },
+  {
+    "date": "2027-04-24T18:00:00+02:00",
+    "title": "Programm: Seilkunde und Bauten",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2027-05-29T08:00:00+02:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2027-05-29T18:00:00+02:00",
+    "title": "Programm",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Das Thema ist im PDF nicht eindeutig lesbar. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2027-06-26T08:00:00+02:00",
+    "title": "Papiersammlung",
+    "place": "La Poste, 3930 Visp",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Zeit: 08:00–15:00."
+  },
+  {
+    "date": "2027-06-26T18:00:00+02:00",
+    "title": "Programm: Lagervorbereitung",
+    "place": "Pfadilokal Barnabas & Co.",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Pfadi-Programm. Zeit: 18:00–20:30."
+  },
+  {
+    "date": "2027-07-26T00:00:00+02:00",
+    "allDay": true,
+    "end": "2027-08-03",
+    "title": "Sommerlager",
+    "place": "Bahnhof Siders",
+    "stage": "Pfadis · 2. Stufe",
+    "description": "Sommerlager vom 26.07. bis 03.08.2027. Weitere Informationen folgen."
+  }
+]
