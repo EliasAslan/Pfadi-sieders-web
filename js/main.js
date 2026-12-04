@@ -37,10 +37,20 @@ if(form){const out=form.querySelector('[aria-live]');form.addEventListener('subm
 e.preventDefault();
 if(!form.checkValidity()){form.reportValidity();out.textContent='Bitte fülle alle Pflichtfelder korrekt aus.';return;}
 if(/\[\[/.test(form.getAttribute('action')||'')){out.textContent='Das Formular ist noch nicht aktiv. Bitte schreib uns per E-Mail.';return;}
-const btn=form.querySelector('button[type=submit]');btn.disabled=true;out.classList.remove('success');out.textContent='Wird gesendet …';
-try{const r=await fetch(form.getAttribute('action'),{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();out.classList.add('success');out.textContent='Danke! Wir haben deine Nachricht erhalten und melden uns bald.';}
-catch{out.textContent='Senden hat nicht geklappt. Bitte versuche es später erneut oder schreib uns per E-Mail.';}
-btn.disabled=false;});}
+const btn=form.querySelector('button[type=submit]'),originalLabel=btn.textContent;
+btn.disabled=true;form.setAttribute('aria-busy','true');out.classList.remove('success');out.textContent='Deine Nachricht wird gesendet …';btn.textContent='Wird gesendet …';
+try{
+const [response]=await Promise.all([
+fetch(form.getAttribute('action'),{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}),
+new Promise(resolve=>setTimeout(resolve,700))
+]);
+if(!response.ok)throw new Error('Formular konnte nicht gesendet werden');
+form.reset();out.classList.add('success');out.textContent='Danke! Wir haben deine Nachricht erhalten und melden uns bald.';
+}catch{
+out.textContent='Senden hat nicht geklappt. Bitte versuche es später erneut oder schreib uns per E-Mail.';
+}finally{
+btn.disabled=false;btn.textContent=originalLabel;form.removeAttribute('aria-busy');
+}});}
 const eventsEl=document.querySelector('#events');
 const TZ='Europe/Zurich',HOUR=3600000,DAY=24*HOUR;
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
